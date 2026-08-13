@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaarkaart Tovaal Heren XV 2026/27</title>
+<style>
+:root{
+  --bg:#0f1512; --panel:#16201b; --panel2:#1c2822; --line:#2a3a31;
+  --ink:#e8f0eb; --dim:#93a89c; --dim2:#6d8478;
+  --acc:#4ea87a; --acc2:#7fd4a5; --gold:#d8b45a; --red:#c96a5a; --blue:#5b9dc9;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+
+/* header */
+header{padding:44px 0 26px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12;margin:12px 0 10px;letter-spacing:-.02em}
+.sub{color:var(--dim);max-width:70ch;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{font-size:12px;padding:5px 11px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--dim)}
+.badge b{color:var(--ink);font-weight:600}
+
+/* tabs */
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:20;border-bottom:1px solid var(--line)}
+.tab{
+  appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--dim);
+  padding:9px 15px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;
+}
+.tab:hover{color:var(--ink);border-color:var(--dim2)}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#08150e}
+section.pane{display:none;animation:fade .25s ease}
+section.pane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h2{font-size:22px;margin:34px 0 6px;letter-spacing:-.01em}
+h2:first-child{margin-top:0}
+h3{font-size:16px;margin:26px 0 8px;color:var(--acc2)}
+p.lead{color:var(--dim);margin:0 0 18px;max-width:78ch}
+
+/* year bar */
+.yearbar{display:flex;gap:5px;margin:18px 0 22px;flex-wrap:wrap}
+.blk{
+  flex:1 1 96px;min-width:96px;border:1px solid var(--line);background:var(--panel);
+  border-radius:11px;padding:12px 11px;cursor:pointer;transition:.15s;text-align:left;color:inherit;font:inherit;
+}
+.blk:hover{border-color:var(--acc);transform:translateY(-2px)}
+.blk.on{border-color:var(--acc);background:var(--panel2);box-shadow:0 0 0 1px var(--acc) inset}
+.blk .n{font-size:11px;color:var(--dim2);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.blk .t{font-weight:700;font-size:14px;margin:4px 0 3px;line-height:1.25}
+.blk .d{font-size:11.5px;color:var(--dim)}
+.bar{height:4px;border-radius:99px;margin-top:9px;background:var(--line)}
+.bar i{display:block;height:100%;border-radius:99px}
+
+.detail{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:24px}
+.detail h3{margin-top:0;color:var(--ink);font-size:20px}
+.detail .meta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 18px}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--dim)}
+.chip.g{color:var(--acc2);border-color:#2f5c45}
+.chip.gold{color:var(--gold);border-color:#4d411f}
+.detail ul{margin:0 0 14px;padding-left:19px}
+.detail li{margin:6px 0;color:var(--dim)}
+.detail li b,.detail li strong{color:var(--ink)}
+.callout{border-left:3px solid var(--gold);background:#1e1b12;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:14.5px;color:#e6dcc2}
+.callout b{color:var(--gold)}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:14px 0 24px;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim2);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700}
+tbody tr:hover{background:var(--panel)}
+td b{color:var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+
+/* cards */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(258px,1fr))}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:17px}
+.card h4{margin:0 0 4px;font-size:15.5px;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.card p{margin:6px 0 0;font-size:13.5px;color:var(--dim)}
+.card .when{margin-top:11px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px;color:var(--acc2)}
+
+/* week */
+.week{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.day{border:1px solid var(--line);border-radius:var(--r);padding:17px;background:var(--panel)}
+.day h4{margin:0;font-size:15px}
+.day .md{font-size:11px;color:var(--dim2);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+.rows{margin-top:12px;font-size:13.5px}
+.row{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .tm{color:var(--dim2);font-variant-numeric:tabular-nums;flex:0 0 46px;font-size:12.5px}
+.row .lb{flex:1}
+.row .du{color:var(--dim2);font-size:12px}
+
+/* contact budget */
+.budget{border:1px solid #4d3a2a;background:#1d1712;border-radius:var(--r);padding:20px;margin:18px 0}
+.budget h4{margin:0 0 4px;color:var(--gold);font-size:16px}
+.gauge{margin-top:14px}
+.gauge .g{margin:11px 0}
+.gauge .gl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.gauge .gl span:last-child{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:700}
+.track{height:8px;background:#2b2318;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e8cd86);border-radius:99px}
+
+/* games */
+.games{display:grid;gap:9px}
+.game{display:grid;grid-template-columns:150px 88px 1fr;gap:14px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel);font-size:14px}
+.game b{color:var(--ink)}
+.lvl{font-size:11px;padding:3px 9px;border-radius:99px;text-align:center;font-weight:700;white-space:nowrap}
+.l0{background:#16302a;color:#7fd4a5}
+.l1{background:#2c2d17;color:#d8d05a}
+.l2{background:#332618;color:#e0a45f}
+.l3{background:#3a1e1c;color:#e08a7a}
+.game span:last-child{color:var(--dim)}
+
+/* changes */
+.chg{display:flex;gap:14px;padding:15px;border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-bottom:9px}
+.chg .no{flex:0 0 30px;height:30px;border-radius:50%;background:var(--acc);color:#08150e;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.chg .bd{flex:1}
+.chg h4{margin:2px 0 4px;font-size:15px}
+.chg p{margin:0;font-size:13.5px;color:var(--dim)}
+.chg .w{margin-top:7px;font-size:12px;color:var(--gold);font-weight:600}
+.chg.urgent .no{background:var(--red);color:#fff}
+
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim2);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){
+  .game{grid-template-columns:1fr;gap:6px}
+  .blk{flex:1 1 calc(50% - 5px)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Goese Rugby Club Tovaal · Heren XV</div>
+  <h1>Jaarkaart 2026/27</h1>
+  <p class="sub">Pre-season en seizoensstructuur van topclubs, vertaald naar twee trainingsavonden per week, een brede groep met veel nieuwe spelers, en een kampioensambitie in de 3e klasse Zuid-West.</p>
+  <div class="badges">
+    <span class="badge"><b>73</b> trainingen</span>
+    <span class="badge"><b>18</b> wedstrijdweken</span>
+    <span class="badge"><b>11</b> ontwikkelweken</span>
+    <span class="badge"><b>15 min</b> vol contact per week</span>
+    <span class="badge">Woensdag = <b>MD-4</b>, de zwaarste avond</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" data-p="jaar">Jaarplan</button>
+  <button class="tab" data-p="types">Sessietypen</button>
+  <button class="tab" data-p="bouw">Opbouwen</button>
+  <button class="tab" data-p="week">De week</button>
+  <button class="tab" data-p="games">Gamesbank</button>
+  <button class="tab" data-p="wijz">Wijzigingen</button>
+  <button class="tab" data-p="prin">Principes</button>
+</nav>
+
+<!-- JAARPLAN -->
+<section class="pane on" id="jaar">
+  <h2>Het jaar in acht blokken</h2>
+  <p class="lead">Klik op een blok voor de invulling. De balk onder elk blok toont de verhouding tussen ontwikkelen en onderhouden.</p>
+  <div class="yearbar" id="yearbar"></div>
+  <div class="detail" id="detail"></div>
+</section>
+
+<!-- SESSIETYPEN -->
+<section class="pane" id="types">
+  <h2>Acht sessietypen</h2>
+  <p class="lead">Elk type heeft een doel, een fysieke prijs en een vaste plek in de week en in het seizoen. Twee avonden per week betekent dat je nooit meer dan twee types tegelijk kunt draaien — de keuze is het plan.</p>
+  <div class="grid" id="typegrid"></div>
+
+  <h2>De kosten op een rij</h2>
+  <table>
+    <thead><tr><th>Type</th><th>Fysieke prijs</th><th>Contact</th><th>Wanneer in de week</th><th>Wanneer in het seizoen</th></tr></thead>
+    <tbody id="typetable"></tbody>
+  </table>
+</section>
+
+<!-- OPBOUWEN -->
+<section class="pane" id="bouw">
+  <h2>Vijf blauwdrukken voor de opbouw van een blok</h2>
+  <p class="lead">Niet elke avond wordt hetzelfde gebouwd. De keuze hangt af van wie er voor je staat en waar je in het seizoen zit.</p>
+  <div class="grid" id="bouwgrid"></div>
+
+  <h2>De keuzeregel</h2>
+  <table>
+    <thead><tr><th>Situatie</th><th>Blauwdruk</th><th>Waarom</th></tr></thead>
+    <tbody>
+      <tr><td>Standaardavond, gemengde groep</td><td><b>A · Spel – skill – spel</b></td><td>De default. Je ziet wat ze werkelijk nodig hebben in plaats van wat je vooraf bedacht.</td></tr>
+      <tr><td>Nieuwe stof, ontwikkelweek</td><td><b>B · Geblokt</b>, daarna A</td><td>Lage interferentie eerst: nieuwe spelers hebben herhaling nodig vóór chaos.</td></tr>
+      <tr><td>Grote niveauverschillen in één oefening</td><td><b>C · Progressie</b></td><td>Iedereen doet mee, iedereen zit op een andere trede. Porter &amp; Magill: opklimmende interferentie verslaat constant-laag én constant-hoog.</td></tr>
+      <tr><td>Blok 4 en 5, de basis staat</td><td><b>D · Scenario</b></td><td>Leren winnen zit in details en sluwheid, niet in reps.</td></tr>
+      <tr><td>Avond vóór de wedstrijd</td><td><b>E · Repetitie</b></td><td>Niet corrigeren, niet toevoegen, niet nog even iets proberen.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- WEEK -->
+<section class="pane" id="week">
+  <h2>De drie weektypen</h2>
+  <table>
+    <thead><tr><th></th><th>Wedstrijdweek</th><th>Ontwikkelweek</th><th>Herstelweek</th></tr></thead>
+    <tbody>
+      <tr><td><b>Aantal per seizoen</b></td><td>18</td><td>11</td><td>3 à 4</td></tr>
+      <tr><td><b>Woensdag</b></td><td>Contact-opbouw + unit<br><span style="color:var(--dim2)">MD-4, zwaarste avond</span></td><td>Ontwikkelavond of unit-avond</td><td>Bal-conditie op laag tempo</td></tr>
+      <tr><td><b>Vrijdag</b></td><td><b>Team run</b><br><span style="color:var(--dim2)">MD-2, laagste belasting</span></td><td><b>Spelavond</b> of wedstrijdsimulatie</td><td>Spelavond op halve intensiteit</td></tr>
+      <tr><td><b>Vol contact</b></td><td>15 min, alleen woensdag</td><td>15 min, alleen woensdag</td><td>0</td></tr>
+      <tr><td><b>Nieuwe stof</b></td><td>Nee</td><td><b style="color:var(--acc2)">Ja — dat is het hele punt</b></td><td>Nee</td></tr>
+      <tr><td><b>Weekthema's</b></td><td>1</td><td>1</td><td>1, en die gaat over de groep</td></tr>
+    </tbody>
+  </table>
+
+  <h2>De avond</h2>
+  <p class="lead">Eén aanpassing ten opzichte van nu: de losse conditie aan het eind van de woensdag verdwijnt en gaat naar voren, in de bal-conditie.</p>
+  <div class="week">
+    <div class="day">
+      <div class="md">Woensdag · MD-4</div>
+      <h4>De zware avond</h4>
+      <div class="rows">
+        <div class="row"><span class="tm">19:45</span><span class="lb"><b>Activate</b> — voetenwerk op het thema</span><span class="du">20'</span></div>
+        <div class="row"><span class="tm">20:05</span><span class="lb"><b>Bal-conditie</b> — spelvorm, veel lopen</span><span class="du">15'</span></div>
+        <div class="row"><span class="tm">20:20</span><span class="lb"><b>Blok 1</b> — skills / contact</span><span class="du">20'</span></div>
+        <div class="row"><span class="tm">20:40</span><span class="lb"><b>Blok 2</b> — unit / set-piece</span><span class="du">20'</span></div>
+        <div class="row"><span class="tm">21:00</span><span class="lb"><b>Samen</b> — vorm, fases, connectie</span><span class="du">25'</span></div>
+        <div class="row"><span class="tm">21:25</span><span class="lb"><b>Wedstrijdspel</b> — opposed, scorebord</span><span class="du">20'</span></div>
+        <div class="row"><span class="tm">21:45</span><span class="lb">Sweep the sheds</span><span class="du"></span></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="md">Vrijdag · wedstrijdweek · MD-2</div>
+      <h4>Team run</h4>
+      <div class="rows">
+        <div class="row"><span class="tm">19:45</span><span class="lb"><b>Activate</b> — matchday-variant</span><span class="du">15'</span></div>
+        <div class="row"><span class="tm">20:00</span><span class="lb">Hands en voetenwerk op tempo</span><span class="du">15'</span></div>
+        <div class="row"><span class="tm">20:15</span><span class="lb"><b>Line-out calls</b> — alle calls schoon</span><span class="du">20'</span></div>
+        <div class="row"><span class="tm">20:35</span><span class="lb">Twee droge scrums · herstarts</span><span class="du">15'</span></div>
+        <div class="row"><span class="tm">20:50</span><span class="lb"><b>De vorm met de opstelling van het weekend</b></span><span class="du">20'</span></div>
+        <div class="row"><span class="tm">21:10</span><span class="lb">Briefing</span><span class="du">15'</span></div>
+      </div>
+      <div class="when" style="border-top:1px solid var(--line);margin-top:12px;padding-top:11px;font-size:12.5px;color:var(--acc2)">Nul vol contact. Geen correcties. Geen nieuwe informatie.</div>
+    </div>
+    <div class="day">
+      <div class="md">Vrijdag · ontwikkelweek</div>
+      <h4>Spelavond</h4>
+      <div class="rows">
+        <div class="row"><span class="tm">19:45</span><span class="lb"><b>Activate</b></span><span class="du">20'</span></div>
+        <div class="row"><span class="tm">20:05</span><span class="lb"><b>Bal-conditie</b> — uit de gamesbank</span><span class="du">15'</span></div>
+        <div class="row"><span class="tm">20:20</span><span class="lb"><b>Nieuwe stof</b> — geblokte opbouw</span><span class="du">25'</span></div>
+        <div class="row"><span class="tm">20:45</span><span class="lb">Samen: vorm, strikes, connectie</span><span class="du">30'</span></div>
+        <div class="row"><span class="tm">21:15</span><span class="lb"><b>Opposed spel</b> — forwards en backs samen</span><span class="du">30'</span></div>
+        <div class="row"><span class="tm">21:45</span><span class="lb">Sweep the sheds</span><span class="du"></span></div>
+      </div>
+      <div class="when" style="border-top:1px solid var(--line);margin-top:12px;padding-top:11px;font-size:12.5px;color:var(--acc2)">De avond met het beste rugby van de week.</div>
+    </div>
+  </div>
+
+  <div class="budget">
+    <h4>Het contactbudget van de week</h4>
+    <p style="margin:4px 0 0;color:var(--dim);font-size:14px">World Rugby, september 2021, na consultatie van zo'n 600 spelers uit 18 elitecompetities. Het zijn <em>aanbevelingen</em> voor het profspel, geen reglement — wij nemen ze over omdat het het beste houvast is dat er ligt. Aanleiding: 35 tot 40 procent van alle rugbyblessures ontstaat in de <em>training</em>, niet in de wedstrijd.</p>
+    <div class="gauge">
+      <div class="g"><div class="gl"><span>Vol contact — max 2 dagen, bij ons alleen woensdag</span><span>15 min</span></div><div class="track"><i style="width:37%"></i></div></div>
+      <div class="g"><div class="gl"><span>Gecontroleerd contact — shields, bags</span><span>40 min</span></div><div class="track"><i style="width:100%"></i></div></div>
+      <div class="g"><div class="gl"><span>Live set-piece</span><span>30 min</span></div><div class="track"><i style="width:75%"></i></div></div>
+      <div class="g"><div class="gl"><span>Vol contact op vrijdag</span><span>0 min</span></div><div class="track"><i style="width:0%"></i></div></div>
+    </div>
+    <div class="callout" style="margin-bottom:0"><b>De vraag van elke woensdag:</b> waar geven we onze vijftien minuten aan uit?</div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="pane" id="games">
+  <h2>De gamesbank van Phil Leck</h2>
+  <p class="lead">Problem solving aerobic games — de motor van fase A en de opening van elke avond daarna. De volgorde loopt van geen contact naar vol contact: dat is precies wat <em>build contact in through games</em> betekent.</p>
+  <div class="games" id="gamelist"></div>
+
+  <h2>De opbouw over fase A</h2>
+  <table>
+    <thead><tr><th>Sessie</th><th>Spellen</th><th>Contactniveau</th></tr></thead>
+    <tbody>
+      <tr><td>Wo 12 aug <span style="color:var(--dim2)">(geweest)</span></td><td style="color:var(--dim2)">—</td><td style="color:var(--dim2)">—</td></tr>
+      <tr><td><b>Vr 14 aug</b></td><td>Wizard touch · Gate touch · Offload touch</td><td><span class="lvl l0">geen tot licht</span></td></tr>
+      <tr><td><b>Wo 19 aug</b></td><td>Width touch · Man down touch · <b>Ruck touch</b></td><td><span class="lvl l1">middel</span></td></tr>
+      <tr><td><b>Vr 21 aug</b></td><td>Hawick ball · Turnover touch · <b>Round ball invasion</b></td><td><span class="lvl l2">middel</span></td></tr>
+      <tr><td>Fase B, vanaf 26 aug</td><td><b>Round ball collision</b> als contactopener</td><td><span class="lvl l3">vol</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>Waarom dit werkt:</b> op vrijdag 21 augustus heb je een groep die heeft gerückt, is getackeld en heeft gepresenteerd — zonder dat er ooit een pion-en-shield-drill aan te pas kwam. En een speler die drie maanden rugbyt en een speler die tien jaar speelt hebben allebei in dezelfde vorm iets te leren.</div>
+</section>
+
+<!-- WIJZIGINGEN -->
+<section class="pane" id="wijz">
+  <h2>Negen wijzigingen op wat er nu ligt</h2>
+  <p class="lead">Op volgorde van urgentie. De eerste twee kunnen alleen nu nog.</p>
+  <div id="chglist"></div>
+</section>
+
+<!-- PRINCIPES -->
+<section class="pane" id="prin">
+  <h2>De tien regels</h2>
+  <div class="grid" id="pringrid"></div>
+
+  <h2>Meten — twee cijfers per avond</h2>
+  <p class="lead">Geen GPS, geen dashboard. Session-RPE is de best gevalideerde en goedkoopste belastingmaat in rugby: één cijfer van 1 tot 10 na afloop, maal de duur in minuten. Plus aanwezigheid, die staat al in de Cockpit. En één welzijnsvraag op maandag: slaap, spierpijn, zin om te komen.</p>
+  <div class="callout"><b>Wat je niet gebruikt:</b> de acute:chronic workload ratio. Populair, maar methodologisch omstreden — de acute belasting zit in de chronische verwerkt, er zit geen vermoeidheidsverval in, en veel funderend onderzoek was ondermaats. De tien-procentregel komt uit de hardloopliteratuur en heeft geen rugbybewijs. Gebruik gezond verstand: geen plotselinge pieken.</div>
+
+  <h2>De drie ijkmomenten</h2>
+  <table>
+    <thead><tr><th>Wanneer</th><th>Wat</th></tr></thead>
+    <tbody>
+      <tr><td><b>Start voorbereiding</b><br><span style="color:var(--dim2)">augustus</span></td><td>Nulmeting. Vier schalen: cultuur 7,1 · leiderschap 7,6 · eigenaarschap 6,6 · mentale scherpte 6,4. Plus een Bronco of 1.200 m shuttle, vijftien minuten.</td></tr>
+      <tr><td><b>Winterstop</b><br><span style="color:var(--dim2)">december / januari</span></td><td>Opnieuw scoren. Alle profielen bij. Waar staan we, wat vraagt de tweede helft?</td></tr>
+      <tr><td><b>Vóór de slotfase</b><br><span style="color:var(--dim2)">maart</span></td><td>Laatste ijking. Rollen die niet werken worden nu herverdeeld, niet in april.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <span>Tovaal. Een club. Een familie.</span>
+  <span>Versie 13 augustus 2026</span>
+</footer>
+
+</div>
+
+<script>
+/* ---------- data ---------- */
+const BLOKKEN = [
+ {n:"Voorbereiding", t:"Robuust bouwen", d:"12 aug – 18 sep", w:"6 weken · 12 trainingen", fase:"Leren trainen", dev:100, col:"#4ea87a",
+  chips:["12 trainingen","alle weken ontwikkelweek","2 oefentoernooien"],
+  body:`<p style="color:var(--dim);margin-top:0">Het blok dat het meest verandert. Vier fasen in zes weken, één-op-één de volgorde van Phil Leck.</p>
+  <h4 style="color:var(--acc2);margin:18px 0 6px;font-size:14px">Fase A · Bal en been — 12, 14, 19, 21 augustus</h4>
+  <ul>
+    <li><b>Forwards en backs samen.</b> Aerobe spelvormen, veel lopen met bal, contact dat gaandeweg binnensluipt.</li>
+    <li><b>45 tot 55 minuten</b> uit de gamesbank. Contact komt uit de spellen, niet uit een drill: offload touch → ruck touch → round ball invasion → round ball collision.</li>
+    <li><b>Eén unitmoment van 15 à 20 minuten</b> per avond: scrumhouding en bind, de worp, catch-pass. Fundament, geen blokken.</li>
+    <li><b>Nulmeting in week 1</b>, hertest in week 6. Bronco of 1.200 m shuttle plus de vier zelfscore-schalen.</li>
+    <li>Dag in de Duinen op zaterdag 15 augustus valt precies goed: aeroob, samen, geen contact.</li>
+  </ul>
+  <div class="callout"><b>Wat hier sneuvelt:</b> de scrumblokken 1 tot 4 en de line-outblokken 1 en 2 zoals ze nu staan. Die inhoud verdwijnt niet — hij verhuist naar fase B, C en Blok 1.</div>
+  <h4 style="color:var(--acc2);margin:18px 0 6px;font-size:14px">Fase B · Gameplay erin — 26 en 28 augustus</h4>
+  <ul>
+    <li>Vorm 1-3-3-1, de eerste strikes, de eerste set-piece-calls. Nog veel samen, nu met tactische bedoeling.</li>
+    <li><b>Zaterdag 29 augustus, Zeeuwse Rugbydagen Middelburg, is de toets.</b> Niet de generale. Je speelt om te zien wat er niet werkt.</li>
+  </ul>
+  <h4 style="color:var(--acc2);margin:18px 0 6px;font-size:14px">Fase C · Bijstellen — 2 en 4 september</h4>
+  <ul>
+    <li>Repareren wat in Middelburg omviel. Set-piece krijgt zijn zwaarste twee avonden: 5-man en 8-man scrum, line-out timing en delivery naar de 9.</li>
+    <li><b>Zaterdag 5 september, Zeeuwse Rugbydagen in Goes — thuis.</b> Reken die dag ook als belasting: je spelers zetten velden op.</li>
+  </ul>
+  <h4 style="color:var(--acc2);margin:18px 0 6px;font-size:14px">Fase D · Scherp en heel — 9, 11, 16, 18 september</h4>
+  <ul>
+    <li>Week 5: laatste inhoudelijke week. READ &amp; numbers, rush-trigger, hoge bal, exits.</li>
+    <li><b>Week 6 is een deload.</b> Kwaliteit boven volume, geen enkele blessure. De verplichte deload vóór ronde 1 uit de literatuur — die staat gelukkig al zo in jullie plan.</li>
+    <li>Ronde 1 op zondag 20 september. <b>Full bore.</b></li>
+  </ul>`},
+
+ {n:"Blok 1", t:"Fundament", d:"23 sep – 23 okt", w:"5 weken · 10 trainingen", fase:"Leren trainen", dev:60, col:"#5b9dc9",
+  chips:["ronde 1 – 3","3 ontwikkelweken","spelmodel onder druk"],
+  body:`<p style="color:var(--dim);margin-top:0">Drie wedstrijden en drie ontwikkelweken. Een gunstige verhouding, en die krijg je pas weer in februari.</p>
+  <ul>
+    <li><b>Wedstrijdweken zijn onderhoud.</b> Woensdag breakdown en scrum onder wedstrijddruk, vrijdag team run. Niets nieuws.</li>
+    <li><b>De drie ontwikkelweken</b> (7-9, 14-16, 21-23 okt) zijn waar het werk zit. Hier horen line-outblok 5 (maul-start) en 6 (defensieve line-out) thuis.</li>
+    <li><b>De eerste wedstrijdsimulatie van het seizoen</b> op een vrijdag in een van deze weken. Echte scheids, echte scores, echte wissels.</li>
+    <li>Voer hier het drie-stationsmodel in voor de skillblokken, en laat Wingmen een station leiden.</li>
+  </ul>
+  <div class="callout"><b>Kwaliteitscheck:</b> kan elke speler zijn rol in de verdedigingslijn benoemen zonder voorzeggen? Zo niet, dan is dat het thema, en wacht de rest.</div>`},
+
+ {n:"Blok 2", t:"Verdiepen", d:"28 okt – 18 dec", w:"8 weken · 16 trainingen", fase:"Leren spelen", dev:25, col:"#c9a05b",
+  chips:["ronde 4 – 9","6 wedstrijden in 8 weken","2 ontwikkelweken"],
+  body:`<p style="color:var(--dim);margin-top:0">Het drukste blok van het seizoen. Zes wedstrijden in acht weken, en maar twee ontwikkelweken.</p>
+  <ul>
+    <li><b>Zeg hardop tegen de coaches dat dit een onderhoudsblok is.</b> Anders probeert iemand in week vier alsnog iets nieuws, en dat kost meer dan het oplevert.</li>
+    <li><b>Spelers met veel minuten slaan het tweede woensdagblok over.</b> Dat staat al in de doorrekening en het is de juiste maatregel.</li>
+    <li><b>Maak van week 4 (18-20 nov) een halve deload:</b> één nieuw ding, verder onderhoud, meer bal-conditie in plaats van contact.</li>
+    <li>Week 8 (16-18 dec) is de tweede ontwikkelweek en de laatste vóór de stop. Restarts en counter.</li>
+  </ul>
+  <div class="callout"><b>Belastingswaarschuwing:</b> zes wedstrijden in acht weken bij mannen met werk en gezin is veel. Dit is het blok waarin je spelers verliest aan blessures als je het contactbudget loslaat.</div>`},
+
+ {n:"Blok 3", t:"Winterstop", d:"23 dec – 15 jan", w:"3 weken · 5 trainingen", fase:"Fundamentals", dev:80, col:"#8b9dc9",
+  chips:["herstel","contactbasis opnieuw","tweede ijking"],
+  body:`<p style="color:var(--dim);margin-top:0">Wat topclubs in een winterstop doen: eerst een korte herstelperiode, dan een mini-pre-season. Precies wat hier staat.</p>
+  <ul>
+    <li><b>23 december:</b> herstel en herijking. Hele groep, licht, en het gesprek waarin de spelers praten.</li>
+    <li><b>6 en 8 januari: contactbasis opnieuw opbouwen. Dit is niet optioneel.</b> Na drie weken zonder contact is de contacttolerantie meetbaar gedaald, en de eerste wedstrijd erna is statistisch het gevaarlijkste moment van het seizoen. Bouw op zoals in fase A: door spelvormen, niet met een tackle-drill.</li>
+    <li><b>13 en 15 januari:</b> de tweede ijking. Alle profielen bij, de vier schalen opnieuw, en de strikes voor de tweede seizoenshelft.</li>
+    <li><b>Activate:</b> wissel hier naar de volgende fase van het programma.</li>
+  </ul>`},
+
+ {n:"Blok 4", t:"Scherpstellen", d:"20 jan – 26 mrt", w:"10 weken · 20 trainingen", fase:"Leren winnen", dev:45, col:"#c96a5a",
+  chips:["ronde 10 – 15","3 ontwikkelweken","het langste blok"],
+  body:`<p style="color:var(--dim);margin-top:0">Tien weken, zes wedstrijden, drie ontwikkelweken en één deload. Het blok waarin een kampioenschap wordt gewonnen of weggegeven.</p>
+  <ul>
+    <li><b>Dit is de fase leren winnen — blauwdruk D.</b> Scenario's in plaats van oefeningen: vijf meter van je eigen lijn, twee minuten te gaan, drie punten achter, een man minder. Wat doen we?</li>
+    <li>Details en sluwheid: de penalty precies vijf meter uit de touch trappen en niet zes. Twee keer aanzetten om een gat te openen.</li>
+    <li><b>De drie ontwikkelweken</b> (10-12 feb, 17-19 feb en 24-26 mrt) zijn de plek voor nieuwe stof. De tweede wedstrijdsimulatie van het seizoen staat op woensdag 24 maart.</li>
+  </ul>
+  <div class="callout"><b>Toevoeging die ik zou doen:</b> tien weken zonder deload is te lang. Maak van week 6 (24-26 februari) een expliciete deload — geen vol contact, bal-conditie, restarts, spelavond op tempo zonder botsingen. Je komt dan fris de zwaarste drie wedstrijdweken van het seizoen in: drie rondes op rij tussen 3 en 21 maart.</div>`},
+
+ {n:"Blok 5", t:"Run-in", d:"31 mrt – 23 apr", w:"4 weken · 8 trainingen", fase:"Winnen onder druk", dev:20, col:"#a05bc9",
+  chips:["ronde 16 – 18","tegenstanderspecifiek","frisheid"],
+  body:`<p style="color:var(--dim);margin-top:0">Drie wedstrijden op rij, dan een ontwikkelweek. Hier verandert het karakter.</p>
+  <ul>
+    <li><b>Tegenstanderspecifiek.</b> Minder algemene ontwikkeling, meer: hoe verslaan we déze ploeg.</li>
+    <li><b>Frisheid wint het van volume.</b> MD-1 is de laagste dag van de week, en in de run-in mag MD-4 ook een tandje terug.</li>
+    <li>Wat er in april nog geleerd moet worden, had in februari geleerd moeten zijn. Dat is geen verwijt, dat is een planningsregel.</li>
+  </ul>`},
+
+ {n:"Blok 6", t:"Finale", d:"28 apr – 2 mei", w:"1 week · 2 trainingen", fase:"Nalatenschap", dev:0, col:"#d8b45a",
+  chips:["2 trainingen","bevestigen wat staat"],
+  body:`<p style="color:var(--dim);margin-top:0">Twee avonden. Bevestigen wat staat.</p>
+  <ul>
+    <li><b>Woensdag:</b> herbevestigen. Breakdown, line-out timing, teamdefensie. Iedereen kan zijn rol benoemen zonder voorzeggen.</li>
+    <li><b>Vrijdag:</b> scherp en fris. Het wedstrijdplan uitvoeren zonder overleg tussen de fases.</li>
+    <li><b>Geen nieuwe informatie. Geen extra beweging. Geen laatste briljante ingeving.</b></li>
+  </ul>`},
+
+ {n:"Blok 7", t:"NK 7's", d:"5 – 28 mei", w:"4 weken", fase:"—", dev:50, col:"#5bc9b0",
+  chips:["nog te bouwen"],
+  body:`<p style="color:var(--dim);margin-top:0">Nog te bouwen. Eén principe alvast.</p>
+  <ul>
+    <li>Sevens is qua belasting een ándere sport. Na een 15s-seizoen van negen maanden is de belangrijkste vraag niet hoe je ze scherp krijgt, maar <b>wie er nog heel is</b>.</li>
+  </ul>`}
+];
+
+const TYPES = [
+ {c:"#4ea87a", n:"1 · Bal-conditie", p:"Aeroob vermogen én skill tegelijk, veel balcontacten. Phils <em>run lots with a ball</em>.", pr:"Hoog aeroob, laag CZS", ct:"Geen tot licht", wk:"Opening van vrijwel elke avond", sz:"Pre-season wk 1-2 · herstart na winterstop", w:"Vervangt de losse conditie aan het eind van de woensdag: conditie die je bijplakt is de conditie waar spelers het meest tegenop zien."},
+ {c:"#c96a5a", n:"2 · Contact-opbouw", p:"Contactfitheid en techniek geleidelijk opbouwen. Nooit koud, nooit als eerste, nooit langer dan het budget.", pr:"Hoog CZS", ct:"Vol, gebudgetteerd", wk:"Woensdag", sz:"Pre-season vanaf sessie 2 · elke wedstrijdweek", w:"Progressie: knieën → gecontroleerd staand → live 1v1 → live in een spelvorm. Het criterium is niet hard, het is <b>eerlijk</b> — geen halve tackles, iedereen doet mee in de ruck."},
+ {c:"#c9a05b", n:"3 · Unit-avond", p:"Set-piece en unit-specifieke arbeid. De enige avond waarop de split het uitgangspunt is.", pr:"Middel, positieafhankelijk", ct:"Live set-piece", wk:"Woensdag", sz:"Vanaf 26 aug · ontwikkelweken", w:"Splits op skill-eis, niet op positielabel. Tight five + back row tegenover inside backs + back three werkt vaak beter. <b>De 9 hoort structureel bij de forwards.</b>"},
+ {c:"#5b9dc9", n:"4 · Spelavond", p:"Vorm, fases, strikes. Forwards en backs samen, met tegenstand en een scorebord.", pr:"Middel-hoog", ct:"Semi-opposed", wk:"Vrijdag in ontwikkelweken", sz:"Pre-season vanaf sessie 5 · hele seizoen", w:"Hier krijgt 1-3-3-1, PULL en READ betekenis. Het onderdeel dat amateurteams het vaakst overslaan omdat het rommelig oogt."},
+ {c:"#8b9dc9", n:"5 · Ontwikkelavond", p:"Nieuwe stof. Lager tempo, meer uitleg, meer herhaling, expliciet geblokte opbouw.", pr:"Middel", ct:"Beperkt", wk:"Woensdag of vrijdag", sz:"<b>Uitsluitend ontwikkelweken</b>", w:"Elf ontwikkelweken per seizoen. Dat is je hele leerbudget. Alles wat je in een wedstrijdweek probeert te introduceren, kost meer dan het oplevert."},
+ {c:"#a05bc9", n:"6 · Wedstrijdsimulatie", p:"De hit-out. Vijftien tegen vijftien, echte scheids, echte scores, echte wissels.", pr:"Zeer hoog", ct:"Vol", wk:"Vrijdag in ontwikkelweken", sz:"Max 1 per blok", w:"Het duurste onderdeel dat er is. Nooit binnen vier dagen vóór een wedstrijd."},
+ {c:"#93a89c", n:"7 · Team run", p:"Repeteren op wedstrijdtempo zonder botsingen. Line-out calls, twee droge scrums, herstarts, de vorm, de briefing.", pr:"Zeer laag", ct:"Geen", wk:"Vrijdag in elke wedstrijdweek", sz:"18 keer per seizoen", w:"De belangrijkste eigenschap is wat je <b>niet</b> doet: niet corrigeren, niet toevoegen, niet nog even iets nieuws proberen. Alles wat hier misgaat, los je na de wedstrijd op."},
+ {c:"#5bc9b0", n:"8 · Herstel & herijking", p:"Belasting eruit, koppen bij elkaar. Bal-conditie op laag tempo, wat lachen, en een gesprek waarin de spelers praten.", pr:"Laag", ct:"Geen", wk:"Beide avonden", sz:"Na drie zware weken · winterstop · na een klap", w:"Onderschat type. De kerstavond van 23 december is er al een."}
+];
+
+const BOUW = [
+ {c:"#4ea87a", n:"A · Spel – skill – spel onder druk – vraag", p:"<b>4'</b> spel waarin het thema vanzelf zichtbaar wordt · <b>6'</b> skill met één cue per speler · <b>8'</b> dezelfde vorm met een verdediger of minder ruimte · <b>2'</b> een vraag aan de spelers.", when:"De default. Wie het niet zeker weet, pakt deze.", extra:"Lyn Jones' game–skill–game en Rugby Coach Weekly's whole–part–whole. Je begint met het spel omdat je dan ziet wat ze werkelijk nodig hebben in plaats van wat jij vooraf bedacht — en de speler voelt het probleem zelf voordat jij het benoemt."},
+ {c:"#8b9dc9", n:"B · Geblokte opbouw", p:"Uitleg → demonstratie → herhaling zonder tegenstand → herhaling met beperking → pas dan een spelvorm.", when:"Nieuwe stof in ontwikkelweken · het ondergroepsstation bij mixed-ability werk.", extra:"Lage contextual interference: dezelfde beweging, veel keer, voorspelbaar. Niet in maart, tenzij er iets fundamenteel stuk is."},
+ {c:"#c9a05b", n:"C · Progressie-opbouw", p:"Eén skill. Voeg een tweede toe. Dan een derde. Dan een speler, dan een shield, dan een offload. Aan het eind train je vijf skills met zes spelers in één oefening.", when:"Wanneer je een groep met heel verschillende niveaus in één oefening wilt houden.", extra:"Jones' eigen ontwerpprincipe, en de praktische invulling van Porter &amp; Magill's systematisch opklimmende interferentie — de enige interferentiestrategie waarvoor het toegepaste bewijs echt staat."},
+ {c:"#c96a5a", n:"D · Scenario-opbouw", p:"Geen oefening maar een situatie. Vijf meter van je eigen lijn, veertien man, twee minuten te gaan, drie punten achter. De oefening eindigt als de situatie is opgelost, niet als de reps op zijn.", when:"Blok 4 en 5. Niet eerder.", extra:"Het niveau dat Jones leren winnen noemt. Een groep die de basis nog niet heeft, leert hier niets van."},
+ {c:"#93a89c", n:"E · Repetitie", p:"Wandelen, joggen, op tempo. Drie keer dezelfde beweging. Geen correcties, geen nieuwe informatie, geen contact.", when:"Vrijdag vóór een wedstrijd. Altijd.", extra:"MD-1 is bij profclubs de laagste belastingsdag van de week met afstand: 101 AU tegenover 464 op MD-4."}
+];
+
+const GAMES = [
+ ["Wizard touch","l0","geen","Eén speler per kant kan een naam roepen; die man ligt tot de aanval voorbij is. Traint overtal en ondertal herkennen en reageren op verandering."],
+ ["Superman touch","l0","geen","Eén speler per kant met andere bib mag alles: vooruit passen, trappen, offside staan. Traint chaos aankunnen en blijven scannen."],
+ ["Offload touch","l0","licht","Twee handen onder de heup, bal moet direct weg of turnover. Handen vroeg, beslissen dicht bij de man, support."],
+ ["Gate touch","l0","geen","8v8 op 40 m, negen willekeurige poortjes. Punt voor dragen door een leeg poortje. Bal op de grond of intercept is turnover. Ruimte zien en breedte."],
+ ["Width touch","l0","geen","Vier poorten van 10 m plus een gouden poort van 2 m in het midden. Twee poorten passeren vóór je mag scoren. Earn the right to go wide."],
+ ["Hawick ball","l0","geen","Twee cirkels van 10 m aan weerszijden, tien poortjes ertussen. Drie poorten door verschillende spelers vóór je in de cirkel kunt scoren. Gedwongen samenspel."],
+ ["Man down touch","l1","licht","Elke verdediger die aanraakt moet naar de doellijn. Meer punten naarmate je tegen meer verdedigers scoort. Overtal uitspelen en snelheid van herstart."],
+ ["Turnover touch","l1","licht","4v4 op 30×15. Bij aanraking leg je de bal neer en loop je terug. Tegenstander valt aan tot je terug bent. Herstel na balverlies, 4v3 uitspelen."],
+ ["Ruck touch","l1","middel","Aangeraakte speler gaat naar de grond, rolt en presenteert lang of jacknife. Tweede speler beschermt, derde speelt weg. De ruck als spel in plaats van als drill."],
+ ["Round ball invasion","l2","middel","Cirkel van 20 m, 6v6. Aanvallers passen rond en spelen naar de man binnen de cirkel. Verdedigers blijven binnen een meter van de cirkel. Aanval in beperkte ruimte."],
+ ["Round ball collision","l3","vol","Zelfde vorm, maar je moet de bal de cirkel in én uit dragen. Alle verdedigers moeten je fysiek stoppen. Tackle, dominant contact, opnieuw opstaan."]
+];
+
+const CHANGES = [
+ {u:true, t:"Fase A herinrichten", p:"14, 19 en 21 augustus worden bal-conditie met forwards en backs samen, in plaats van unit-split met contact- en scrumblokken.", w:"Vóór vrijdag 14 augustus", why:"Phils premisse, en het enige moment waarop dit nog kan."},
+ {u:true, t:"Scrumblokken 2-4 en line-outblokken 1-2 verschuiven", p:"Naar het venster 26 augustus tot 4 september, en naar Blok 1.", w:"Deze week", why:"Set-piece hoort in de twee weken vóór de oefenwedstrijden, niet in week één."},
+ {u:false, t:"Contactbudget invoeren", p:"Maximaal 15 minuten vol contact per week, geconcentreerd op woensdag. Nul op vrijdag.", w:"Direct", why:"World Rugby-advies uit 2021. 35 tot 40 procent van alle rugbyblessures ontstaat in de training."},
+ {u:false, t:"Losse conditie aan het eind van de woensdag schrappen", p:"Gaat naar voren, in de bal-conditie van 15 minuten na Activate.", w:"Direct", why:"Conditie mét bal is beter, wordt beter volgehouden, en levert tegelijk balcontacten op."},
+ {u:false, t:"Eén weekthema boven elke avond", p:"In plaats van vier blokthema's met elk drie cues en een eigen criterium.", w:"Bij de volgende weekbrief", why:"De test uit je eigen HC-profiel: kan een speler in één zin zeggen waar het deze week om ging?"},
+ {u:false, t:"Deload toevoegen in Blok 4, week 6", p:"24 tot 26 februari wordt een expliciete deload: geen vol contact, bal-conditie, restarts, spelavond zonder botsingen.", w:"Bij de kalender", why:"Tien weken zonder deload is te lang, en er volgen direct drie wedstrijdweken op rij."},
+ {u:false, t:"Activate-fasering in de kalender", p:"Het adult-programma kent zeven progressieve fasen plus een matchday-variant — bij ons ruwweg één fasewissel per blok.", w:"Bij de kalender", why:"De 40 procent minder onderbeenblessures en 60 procent minder hersenschuddingen gelden bij drie keer per week én bij progressie, niet bij het hele seizoen fase 1."},
+ {u:false, t:"Drie-stationsmodel formaliseren", p:"Bovengroep meer tempo en druk, middengroep efficiëntie zonder tegenstand, ondergroep klein of één-op-één. Kort splitsen, dan weer samen.", w:"Blok 1", why:"De breedte is de kans, niet het probleem. En een station leiden is de kleinste eerste leidersopdracht die er bestaat — precies de Wingmen-opdracht."},
+ {u:false, t:"Nummering 10/20/30/40 vervangen door World Rugby 1-2-3", p:"Eén nummering, het hele seizoen vast.", w:"Blok 1", why:"Stond al als actiepunt in het coachmodel, en past bij minder cues per speler."}
+];
+
+const PRINCIPES = [
+ ["Pre-season begint met de bal","De eerste vier sessies zijn aerobe spelvormen waarin je veel loopt mét bal. Contact bouw je daar dóórheen, niet ernaast."],
+ ["Forwards en backs trainen samen","Je splitst alleen voor echte unit-arbeid, en pas als daar iets te halen valt."],
+ ["Gameplay komt ná die vier sessies","Vorm, eerste plays, strikes en set piece in de twee weken vóór de oefenwedstrijden."],
+ ["Oefenwedstrijden zijn de toets","Niet de generale. Je speelt om te zien wat er niet werkt, past aan, en gaat dán full bore de eerste competitiewedstrijd in."],
+ ["Woensdag zwaar, vrijdag scherp","Precies wat profclubs doen: piek op MD-4 (464 AU), dal op MD-1 (101 AU)."],
+ ["Contact heeft een weekbudget","Maximaal 15 minuten vol contact, over hoogstens twee dagen. Wij hebben er maar twee."],
+ ["Nieuwe stof alleen in ontwikkelweken","Elf per seizoen. Dat is je hele leerbudget. In wedstrijdweken onderhoud je."],
+ ["Vroeg geblokt, later willekeurig","Voor een groep met veel nieuwe spelers is dat het verschil tussen leren en verdrinken."],
+ ["De breedte is een voorsprong","Drie stations op niveau, kort gesplitst, weer samen. En ervaren spelers coachen de nieuwe."],
+ ["Meet met sRPE, niet met GPS","Twee cijfers per avond, dertig seconden werk, en je hebt de belastingsturing die je nodig hebt."]
+];
+
+/* ---------- render ---------- */
+const yb=document.getElementById('yearbar'), dt=document.getElementById('detail');
+BLOKKEN.forEach((b,i)=>{
+  const el=document.createElement('button');
+  el.className='blk'+(i===0?' on':'');
+  el.innerHTML=`<div class="n">${b.n}</div><div class="t">${b.t}</div><div class="d">${b.d}</div>
+    <div class="bar"><i style="width:${b.dev}%;background:${b.col}"></i></div>`;
+  el.onclick=()=>{document.querySelectorAll('.blk').forEach(x=>x.classList.remove('on'));el.classList.add('on');show(i)};
+  yb.appendChild(el);
+});
+function show(i){
+  const b=BLOKKEN[i];
+  dt.innerHTML=`<h3>${b.n} — ${b.t}</h3>
+    <div class="meta"><span class="chip g">${b.d}</span><span class="chip">${b.w}</span><span class="chip gold">Fase: ${b.fase}</span>
+    ${b.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>${b.body}`;
+}
+show(0);
+
+document.getElementById('typegrid').innerHTML=TYPES.map(t=>
+ `<div class="card"><h4><span class="dot" style="background:${t.c}"></span>${t.n}</h4>
+  <p>${t.p}</p><p style="margin-top:9px">${t.w}</p>
+  <div class="when">${t.wk} · ${t.sz}</div></div>`).join('');
+
+document.getElementById('typetable').innerHTML=TYPES.map(t=>
+ `<tr><td><b>${t.n}</b></td><td>${t.pr}</td><td>${t.ct}</td><td>${t.wk}</td><td>${t.sz}</td></tr>`).join('');
+
+document.getElementById('bouwgrid').innerHTML=BOUW.map(b=>
+ `<div class="card"><h4><span class="dot" style="background:${b.c}"></span>${b.n}</h4>
+  <p>${b.p}</p><p style="margin-top:9px">${b.extra}</p>
+  <div class="when">${b.when}</div></div>`).join('');
+
+document.getElementById('gamelist').innerHTML=GAMES.map(g=>
+ `<div class="game"><b>${g[0]}</b><span class="lvl ${g[1]}">${g[2]}</span><span>${g[3]}</span></div>`).join('');
+
+document.getElementById('chglist').innerHTML=CHANGES.map((c,i)=>
+ `<div class="chg${c.u?' urgent':''}"><div class="no">${i+1}</div><div class="bd">
+  <h4>${c.t}</h4><p>${c.p}</p><p style="margin-top:5px;color:var(--dim2)">${c.why}</p>
+  <div class="w">${c.w}</div></div></div>`).join('');
+
+document.getElementById('pringrid').innerHTML=PRINCIPES.map((p,i)=>
+ `<div class="card"><h4><span class="dot" style="background:var(--acc)"></span>${i+1} · ${p[0]}</h4><p>${p[1]}</p></div>`).join('');
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+  document.getElementById(t.dataset.p).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
